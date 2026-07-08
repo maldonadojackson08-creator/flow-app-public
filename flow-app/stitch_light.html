@@ -1,0 +1,665 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>FLOW Pristine Light Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4b2bee",
+              "primary-light": "#6c4ff5",
+              "background-light": "#f6f6f8",
+              "background-dark": "#131022",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "1rem",
+              xl: "1.5rem",
+              "2xl": "2rem",
+              full: "9999px",
+            },
+            boxShadow: {
+              glass: "0 8px 32px 0 rgba(31, 38, 135, 0.07)",
+              "glass-sm": "0 4px 16px 0 rgba(31, 38, 135, 0.05)",
+              glow: "0 0 15px rgba(75, 43, 238, 0.3)",
+              "soft-blue": "0 10px 30px -10px rgba(59, 130, 246, 0.2)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .glass-sidebar {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-right: 1px solid rgba(255, 255, 255, 0.5);
+      }
+      .mesh-gradient {
+        background-color: #f3f4f6;
+        background-image:
+          radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+          radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+          radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+      }
+      .mesh-gradient-light {
+        background-color: #f8fafc;
+        background-image:
+          radial-gradient(
+            at 0% 0%,
+            hsla(328, 90%, 92%, 0.6) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 100% 0%,
+            hsla(208, 90%, 90%, 0.6) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 100% 100%,
+            hsla(260, 80%, 92%, 0.4) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 0% 100%,
+            hsla(180, 70%, 94%, 0.4) 0px,
+            transparent 50%
+          );
+      }
+      /* Custom scrollbar for webkit */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(156, 163, 175, 0.3);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(156, 163, 175, 0.5);
+      }
+      .ring-chart-circle {
+        transition: stroke-dashoffset 1s ease-in-out;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+      }
+    </style>
+  </head>
+  <body
+    class="mesh-gradient-light min-h-screen text-slate-800 antialiased selection:bg-primary/20 selection:text-primary overflow-hidden"
+  >
+    <div class="flex h-screen w-full overflow-hidden">
+      <!-- Left Sidebar: Translucent Glass -->
+      <aside
+        class="glass-sidebar flex w-72 flex-col justify-between py-6 px-4 h-full relative z-20 transition-all duration-300"
+      >
+        <div class="flex flex-col gap-8">
+          <!-- Branding -->
+          <div class="flex items-center gap-3 px-2">
+            <div
+              class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-primary to-purple-400 text-white shadow-glow"
+            >
+              <span class="material-symbols-outlined text-[24px]">waves</span>
+            </div>
+            <div>
+              <h1
+                class="font-display text-xl font-bold tracking-tight text-slate-900"
+              >
+                FLOW
+              </h1>
+              <p class="text-xs font-medium text-slate-500">
+                Premium Workspace
+              </p>
+            </div>
+          </div>
+          <!-- Navigation -->
+          <nav class="flex flex-col gap-2">
+            <a
+              class="group flex items-center gap-3 rounded-xl bg-primary/10 px-4 py-3 text-primary transition-all"
+              href="#"
+            >
+              <span class="material-symbols-outlined fill-current"
+                >wb_sunny</span
+              >
+              <span class="text-sm font-semibold">My Day</span>
+            </a>
+            <a
+              class="group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-500 hover:bg-white/50 hover:text-primary transition-all"
+              href="#"
+            >
+              <span class="material-symbols-outlined">calendar_month</span>
+              <span class="text-sm font-medium">Upcoming</span>
+            </a>
+            <a
+              class="group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-500 hover:bg-white/50 hover:text-primary transition-all"
+              href="#"
+            >
+              <span class="material-symbols-outlined">folder_open</span>
+              <span class="text-sm font-medium">Projects</span>
+            </a>
+            <a
+              class="group flex items-center gap-3 rounded-xl px-4 py-3 text-slate-500 hover:bg-white/50 hover:text-primary transition-all"
+              href="#"
+            >
+              <span class="material-symbols-outlined">label</span>
+              <span class="text-sm font-medium">Labels</span>
+            </a>
+          </nav>
+          <!-- Lists Section -->
+          <div class="px-4">
+            <h3
+              class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400"
+            >
+              Your Lists
+            </h3>
+            <ul class="flex flex-col gap-3">
+              <li
+                class="flex cursor-pointer items-center gap-3 text-sm font-medium text-slate-600 hover:text-primary transition-colors"
+              >
+                <span class="h-2 w-2 rounded-full bg-rose-400"></span>
+                <span>Design Sprint</span>
+              </li>
+              <li
+                class="flex cursor-pointer items-center gap-3 text-sm font-medium text-slate-600 hover:text-primary transition-colors"
+              >
+                <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+                <span>Marketing Q4</span>
+              </li>
+              <li
+                class="flex cursor-pointer items-center gap-3 text-sm font-medium text-slate-600 hover:text-primary transition-colors"
+              >
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                <span>Personal Goals</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Bottom Actions -->
+        <div class="flex flex-col gap-4">
+          <button
+            class="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-primary to-purple-500 p-[1px] shadow-lg shadow-primary/20 transition-all hover:shadow-primary/40 hover:-translate-y-0.5"
+          >
+            <div
+              class="relative flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-white/10 backdrop-blur-sm transition-all group-hover:bg-white/20"
+            >
+              <span class="material-symbols-outlined text-white text-[20px]"
+                >auto_awesome</span
+              >
+              <span class="text-sm font-bold text-white">Magic Plus</span>
+            </div>
+          </button>
+          <a
+            class="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-500 hover:bg-white/50 hover:text-primary transition-all"
+            href="#"
+          >
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-sm font-medium">Settings</span>
+          </a>
+          <div
+            class="mt-2 flex items-center gap-3 rounded-xl border border-white/40 bg-white/40 px-3 py-2 backdrop-blur-sm"
+          >
+            <div
+              class="h-8 w-8 rounded-full bg-slate-200 bg-cover bg-center"
+              data-alt="User profile picture of a smiling woman"
+              style="
+                background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDJCQ5GK45-aO0UEf2qHNNO_4MjJ6Hu49vw4nblSFsmkDQ8VJ1z9QUWttUAV8K3t8QcRtiEts2H2d8pkXT-payyW-MnIvnqtBujD3aPr2TquFIdRjlCWRL7Fyb7MQdLUyrBM4qzhVi9VDuoq5vsR99pzp9PBiNn25pluvntb3uUn6pYWqqQ_IOrXYEnTeG_jh7kOiAKOihJlr2drVi81gS8-S8iJfftRE9pe8LGgVTHKePXj2ubxK4ZSONlM2UMa61uY9Gb_3KeuP4&quot;);
+              "
+            ></div>
+            <div class="flex flex-col">
+              <span class="text-xs font-bold text-slate-800">Alex Morgan</span>
+              <span class="text-[10px] text-slate-500">Pro Plan</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <!-- Main Content Area -->
+      <main class="flex-1 overflow-y-auto p-8 relative z-10 scroll-smooth">
+        <div class="mx-auto max-w-4xl flex flex-col gap-8 pb-10">
+          <!-- Header -->
+          <header class="flex flex-col gap-1 pt-4">
+            <h1
+              class="font-display text-4xl font-bold tracking-tight text-slate-900"
+            >
+              Good Morning, Alex
+            </h1>
+            <p class="text-lg text-slate-500 font-medium">
+              Tuesday, October 24 •
+              <span class="text-primary">5 tasks remaining</span>
+            </p>
+          </header>
+          <!-- Hero: High Priority Focus -->
+          <section
+            class="glass-panel group relative overflow-hidden rounded-2xl p-6 shadow-glass transition-all hover:shadow-lg"
+          >
+            <div
+              class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-primary/10 to-purple-200/20 blur-2xl"
+            ></div>
+            <div
+              class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between relative z-10"
+            >
+              <div class="flex flex-col gap-3 flex-1">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="rounded-full bg-rose-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-rose-600"
+                    >High Priority</span
+                  >
+                  <span class="text-xs text-slate-400 font-medium"
+                    >Due Today, 5:00 PM</span
+                  >
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800">
+                  Q3 Financial Review Presentation
+                </h2>
+                <p class="text-sm text-slate-500 leading-relaxed max-w-lg">
+                  Finalize the slide deck with the new revenue charts and send
+                  draft to Sarah for approval before the board meeting.
+                </p>
+                <div class="flex items-center gap-2 mt-2">
+                  <div class="flex -space-x-2">
+                    <div
+                      class="h-6 w-6 rounded-full border-2 border-white bg-slate-200 bg-cover"
+                      data-alt="Team member portrait"
+                      style="
+                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDUdsgBT6wWBBGyQa6TY4nukf_bUdS0F9uGmyaiGNHCxkSb70rP_kBAp3meu4ZRzlL9AX--Yp7vNJhsc7IC-_i5rs8QjwRoqG_PsILg4Rjzzj7TSWqEAZrwYB3gJh3I2x9r8xcvdM-ByUBInVMKE-B0uhLL2fmgYOg07CkSjcDOaL8Z9ItMYiZ7PbYfaKWAwpbAfiC8ytCo6TfvEgmgQNb4ph7HIWzBTY7u91ZL1TrjBTf1AF0WnpeKv-Q3wzlLNErca6ZtbZbm_NI&quot;);
+                      "
+                    ></div>
+                    <div
+                      class="h-6 w-6 rounded-full border-2 border-white bg-slate-200 bg-cover"
+                      data-alt="Team member portrait"
+                      style="
+                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCg0bNGL4_LMhPipQGmbt_JBNAVvV9Lmo-XGNViZZyydCbGQ1sNaE3wO45We50qvOf0Bainw59DBxUw2q6wumyfAY8ma7RlGxfGkgFQhiro5B6syZsXHfY1GPvdPBhYr2TWftyNtQVgLrwfze0eITNe6rkkHtk2hRbRYVkyKbVbiyLnCH5BnWN9bCfTHK8kttX0gGgIfoJOufC7UaiPhhMl_t35hnf-6tNo_RgX4b6ny_QH6a4bZqtAb6fZHouGLViYMFm7cLuA9_c&quot;);
+                      "
+                    ></div>
+                  </div>
+                  <span class="text-xs text-slate-400">+2 collaborators</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-3 items-end">
+                <div
+                  class="h-24 w-32 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 flex items-center justify-center border border-indigo-100/50"
+                >
+                  <span
+                    class="material-symbols-outlined text-indigo-300 text-4xl"
+                    >pie_chart</span
+                  >
+                </div>
+                <button
+                  class="flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-slate-300/50 transition-all hover:bg-slate-800 hover:shadow-xl hover:-translate-y-0.5"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >check</span
+                  >
+                  Complete
+                </button>
+              </div>
+            </div>
+          </section>
+          <!-- Task Sections -->
+          <div class="flex flex-col gap-6">
+            <!-- Section: Morning -->
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between px-1">
+                <h3 class="text-sm font-bold text-slate-800">Morning Flow</h3>
+                <button
+                  class="text-slate-400 hover:text-primary transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[20px]">add</span>
+                </button>
+              </div>
+              <!-- Task Item -->
+              <div
+                class="glass-panel group flex items-center justify-between rounded-xl px-4 py-3 shadow-glass-sm transition-all hover:bg-white/80 hover:shadow-md cursor-pointer"
+              >
+                <div class="flex items-center gap-4">
+                  <button
+                    class="flex h-5 w-5 items-center justify-center rounded border-2 border-slate-300 text-transparent transition-all hover:border-primary hover:text-primary group-hover:scale-110"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >check</span
+                    >
+                  </button>
+                  <div class="flex flex-col">
+                    <span
+                      class="text-sm font-medium text-slate-700 group-hover:text-slate-900"
+                      >Review Marketing Copy</span
+                    >
+                    <span class="text-[10px] text-slate-400"
+                      >Marketing Q4 • 10:30 AM</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-3 opacity-0 transition-opacity group-hover:opacity-100"
+                >
+                  <span
+                    class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)]"
+                  ></span>
+                  <button class="text-slate-400 hover:text-slate-600">
+                    <span class="material-symbols-outlined text-[18px]"
+                      >edit</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <!-- Task Item Checked -->
+              <div
+                class="glass-panel flex items-center justify-between rounded-xl px-4 py-3 bg-slate-50/50 opacity-60 transition-all"
+              >
+                <div class="flex items-center gap-4">
+                  <button
+                    class="flex h-5 w-5 items-center justify-center rounded border-2 border-primary bg-primary text-white"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >check</span
+                    >
+                  </button>
+                  <div class="flex flex-col">
+                    <span
+                      class="text-sm font-medium text-slate-500 line-through"
+                      >Team Standup</span
+                    >
+                    <span class="text-[10px] text-slate-400"
+                      >General • 9:00 AM</span
+                    >
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                </div>
+              </div>
+            </div>
+            <!-- Section: Afternoon -->
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between px-1">
+                <h3 class="text-sm font-bold text-slate-800">
+                  Afternoon Focus
+                </h3>
+                <button
+                  class="text-slate-400 hover:text-primary transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[20px]">add</span>
+                </button>
+              </div>
+              <!-- Task Item -->
+              <div
+                class="glass-panel group flex items-center justify-between rounded-xl px-4 py-3 shadow-glass-sm transition-all hover:bg-white/80 hover:shadow-md cursor-pointer"
+              >
+                <div class="flex items-center gap-4">
+                  <button
+                    class="flex h-5 w-5 items-center justify-center rounded border-2 border-slate-300 text-transparent transition-all hover:border-primary hover:text-primary group-hover:scale-110"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >check</span
+                    >
+                  </button>
+                  <div class="flex flex-col">
+                    <span
+                      class="text-sm font-medium text-slate-700 group-hover:text-slate-900"
+                      >Client Call: Stellar Inc.</span
+                    >
+                    <span class="text-[10px] text-slate-400"
+                      >Sales • 2:00 PM</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-3 opacity-0 transition-opacity group-hover:opacity-100"
+                >
+                  <span
+                    class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]"
+                  ></span>
+                  <button class="text-slate-400 hover:text-slate-600">
+                    <span class="material-symbols-outlined text-[18px]"
+                      >videocam</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <!-- Task Item -->
+              <div
+                class="glass-panel group flex items-center justify-between rounded-xl px-4 py-3 shadow-glass-sm transition-all hover:bg-white/80 hover:shadow-md cursor-pointer"
+              >
+                <div class="flex items-center gap-4">
+                  <button
+                    class="flex h-5 w-5 items-center justify-center rounded border-2 border-slate-300 text-transparent transition-all hover:border-primary hover:text-primary group-hover:scale-110"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >check</span
+                    >
+                  </button>
+                  <div class="flex flex-col">
+                    <span
+                      class="text-sm font-medium text-slate-700 group-hover:text-slate-900"
+                      >Update Project Roadmap</span
+                    >
+                    <span class="text-[10px] text-slate-400"
+                      >Product • 4:00 PM</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-3 opacity-0 transition-opacity group-hover:opacity-100"
+                >
+                  <span
+                    class="h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.6)]"
+                  ></span>
+                  <button class="text-slate-400 hover:text-slate-600">
+                    <span class="material-symbols-outlined text-[18px]"
+                      >edit</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <!-- Right Analytics Panel: Glass Widgets -->
+      <aside
+        class="hidden xl:flex w-80 flex-col gap-6 py-6 px-6 h-full border-l border-white/40 bg-white/30 backdrop-blur-sm overflow-y-auto"
+      >
+        <!-- Widget 1: Daily Focus -->
+        <div class="glass-panel rounded-2xl p-5 shadow-glass">
+          <div class="mb-4 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Daily Focus</h3>
+            <span class="material-symbols-outlined text-slate-400 text-[20px]"
+              >more_horiz</span
+            >
+          </div>
+          <div class="flex flex-col items-center justify-center gap-4">
+            <div class="relative h-32 w-32">
+              <svg class="h-full w-full" viewbox="0 0 100 100">
+                <!-- Background Circle -->
+                <circle
+                  cx="50"
+                  cy="50"
+                  fill="none"
+                  r="40"
+                  stroke="#e2e8f0"
+                  stroke-linecap="round"
+                  stroke-width="8"
+                ></circle>
+                <!-- Progress Circle -->
+                <circle
+                  class="ring-chart-circle"
+                  cx="50"
+                  cy="50"
+                  fill="none"
+                  r="40"
+                  stroke="#4b2bee"
+                  stroke-dasharray="251.2"
+                  stroke-dashoffset="62.8"
+                  stroke-linecap="round"
+                  stroke-width="8"
+                ></circle>
+              </svg>
+              <div
+                class="absolute inset-0 flex flex-col items-center justify-center"
+              >
+                <span class="text-2xl font-bold text-slate-800">75%</span>
+                <span class="text-[10px] font-medium text-slate-400"
+                  >Complete</span
+                >
+              </div>
+            </div>
+            <div
+              class="flex w-full justify-between px-2 text-xs text-slate-500"
+            >
+              <div class="flex flex-col items-center">
+                <span class="font-bold text-slate-800">12</span>
+                <span>Done</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="font-bold text-slate-800">4</span>
+                <span>Left</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Widget 2: Weekly Rhythm -->
+        <div class="glass-panel rounded-2xl p-5 shadow-glass">
+          <div class="mb-4 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Weekly Rhythm</h3>
+            <span
+              class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-1 rounded-full"
+              >High</span
+            >
+          </div>
+          <div class="flex h-32 items-end justify-between gap-2">
+            <!-- Bars -->
+            <div class="flex w-full flex-col items-center gap-1 group">
+              <div
+                class="w-2 rounded-full bg-slate-200 transition-all group-hover:bg-primary/50"
+                style="height: 40%"
+              ></div>
+              <span class="text-[10px] text-slate-400">M</span>
+            </div>
+            <div class="flex w-full flex-col items-center gap-1 group">
+              <div
+                class="w-2 rounded-full bg-primary shadow-glow transition-all group-hover:scale-y-105"
+                style="height: 80%"
+              ></div>
+              <span class="text-[10px] font-bold text-primary">T</span>
+            </div>
+            <div class="flex w-full flex-col items-center gap-1 group">
+              <div
+                class="w-2 rounded-full bg-slate-200 transition-all group-hover:bg-primary/50"
+                style="height: 60%"
+              ></div>
+              <span class="text-[10px] text-slate-400">W</span>
+            </div>
+            <div class="flex w-full flex-col items-center gap-1 group">
+              <div
+                class="w-2 rounded-full bg-slate-200 transition-all group-hover:bg-primary/50"
+                style="height: 50%"
+              ></div>
+              <span class="text-[10px] text-slate-400">T</span>
+            </div>
+            <div class="flex w-full flex-col items-center gap-1 group">
+              <div
+                class="w-2 rounded-full bg-slate-200 transition-all group-hover:bg-primary/50"
+                style="height: 70%"
+              ></div>
+              <span class="text-[10px] text-slate-400">F</span>
+            </div>
+            <div class="flex w-full flex-col items-center gap-1 group">
+              <div
+                class="w-2 rounded-full bg-slate-200 transition-all group-hover:bg-primary/50"
+                style="height: 30%"
+              ></div>
+              <span class="text-[10px] text-slate-400">S</span>
+            </div>
+            <div class="flex w-full flex-col items-center gap-1 group">
+              <div
+                class="w-2 rounded-full bg-slate-200 transition-all group-hover:bg-primary/50"
+                style="height: 20%"
+              ></div>
+              <span class="text-[10px] text-slate-400">S</span>
+            </div>
+          </div>
+        </div>
+        <!-- Widget 3: Mini Stats -->
+        <div class="grid grid-cols-2 gap-4">
+          <div
+            class="glass-panel flex flex-col items-center justify-center gap-1 rounded-2xl p-4 shadow-soft-blue text-center transition-transform hover:-translate-y-1"
+          >
+            <span class="material-symbols-outlined text-blue-500 mb-1"
+              >task_alt</span
+            >
+            <span class="text-2xl font-bold text-slate-800">24</span>
+            <span
+              class="text-[10px] font-medium text-slate-400 uppercase tracking-wide"
+              >Completed</span
+            >
+          </div>
+          <div
+            class="glass-panel flex flex-col items-center justify-center gap-1 rounded-2xl p-4 shadow-glass text-center transition-transform hover:-translate-y-1"
+          >
+            <span class="material-symbols-outlined text-rose-500 mb-1"
+              >trending_up</span
+            >
+            <span class="text-2xl font-bold text-slate-800">+12%</span>
+            <span
+              class="text-[10px] font-medium text-slate-400 uppercase tracking-wide"
+              >Efficiency</span
+            >
+          </div>
+        </div>
+        <!-- Premium Upsell -->
+        <div
+          class="mt-auto rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-5 text-white shadow-xl"
+        >
+          <div
+            class="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 backdrop-blur-md"
+          >
+            <span class="material-symbols-outlined text-yellow-300"
+              >workspace_premium</span
+            >
+          </div>
+          <h4 class="mb-1 text-sm font-bold">Upgrade to Pro</h4>
+          <p class="mb-4 text-xs text-slate-400">
+            Unlock unlimited analytics and AI suggestions.
+          </p>
+          <button
+            class="w-full rounded-lg bg-white py-2 text-xs font-bold text-slate-900 transition-colors hover:bg-slate-200"
+          >
+            View Plans
+          </button>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>

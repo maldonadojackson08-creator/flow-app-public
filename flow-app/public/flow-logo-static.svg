@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#135bec"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect width="512" height="512" rx="115" fill="url(#bg)"/>
+
+  <!-- 3 sinusoidal wave strokes - matches the login page icon style -->
+  <path
+    d="M 72,175 C 122,137 206,137 256,175 C 306,213 390,213 440,175"
+    stroke="white"
+    stroke-width="27"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+    opacity="0.75"
+  />
+  <path
+    d="M 72,256 C 122,218 206,218 256,256 C 306,294 390,294 440,256"
+    stroke="white"
+    stroke-width="27"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+    opacity="1"
+  />
+  <path
+    d="M 72,337 C 122,299 206,299 256,337 C 306,375 390,375 440,337"
+    stroke="white"
+    stroke-width="27"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+    opacity="0.75"
+  />
+</svg>

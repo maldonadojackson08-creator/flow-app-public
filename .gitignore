@@ -1,0 +1,41 @@
+# Dependencies
+flow-app/node_modules/
+flow-app/functions/node_modules/
+
+# Build output
+flow-app/dist/
+
+# Firebase
+flow-app/.firebase/
+flow-app/.firebaserc.local
+
+# Android / Capacitor
+flow-app/android/.gradle/
+flow-app/android/app/build/
+flow-app/android/local.properties
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# PII / exports (nunca commitear)
+flow-app/users.json
+*.users.json
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docs / backups no necesarios en repo
+BACKUP_HOST/
+flow-app_backup_*/
+*.pdf
+FLOW_App_Store_Dossier.html
+dossier_text.txt
