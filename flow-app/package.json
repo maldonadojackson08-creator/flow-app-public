@@ -35,7 +35,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@types/lodash": "^4.17.24",
     "chrono-node": "^2.9.0",
-    "date-fns": "^4.1.0",
+    "date-fns": "^4.4.0",
     "firebase": "^12.9.0",
     "framer-motion": "^12.34.3",
     "lodash": "^4.17.23",
